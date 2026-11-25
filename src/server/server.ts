@@ -21,7 +21,10 @@ export async function onReq(
   let status = 200
   let body: object = {}
   try {
-    if (reqMsg.method === 'POST' && reqMsg.url === '/internal/on/comment/create') {
+    if (
+      reqMsg.method === 'POST' &&
+      reqMsg.url === '/internal/on/comment/create'
+    ) {
       body = await onCommentCreate(await readJson<CommentEvent>(reqMsg))
     } else {
       status = 404
@@ -48,7 +51,6 @@ async function onCommentCreate(event: CommentEvent): Promise<TriggerResponse> {
   const author = event.author?.name ?? comment.author
   if (!author || author === '[deleted]' || isBlocked(author)) return {}
   const self = [context.appName, await reddit.getCurrentUsername()]
-  console.log(`comment by ${author}; self=${JSON.stringify(self)}`)
   if (self.some(n => n?.toLowerCase() === author.toLowerCase())) return {}
   if (isOwnQuote(comment.body)) return {}
 
