@@ -5,6 +5,9 @@
   "triggers": {
     "onCommentCreate": "/internal/on/comment/create"
   },
+  "marketingAssets": {
+    "icon": "assets/Fresh_Dumblebot_Icon.png"
+  },
   "scripts": {
     "dev": "npm run watch"
   },
